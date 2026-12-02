@@ -1,14 +1,265 @@
 {
-  "version": 1,
-  "_doc": "Niveaux du mini-jeu de cubes. rows = image (une lettre = une couleur de palette, '.' = vide). reward = lancers bonus. Ajouter un niveau = ajouter un objet.",
-  "levels": [
-    { "id": "coeur", "name": "Cœur doux", "reward": { "dice": 3, "coins": 40 }, "palette": { "R": "#FF5C73", "P": "#FFB3C1" },
-      "rows": [".RRR.RRR.","RPPRRRRRR","RPRRRRRRR","RRRRRRRRR",".RRRRRRR.","..RRRRR..","...RRR...","....R...."] },
-    { "id": "champi", "name": "Champignon", "reward": { "dice": 4, "coins": 60 }, "palette": { "R": "#EF4F4F", "W": "#FFFFFF", "C": "#FFE3B8", "B": "#8B5E3C" },
-      "rows": ["...RRRRR...",".RWWRRRRWR.","RRWWRRRWWRR","RRRRRWWRRRR","RRRRRRRRRRR","...CCCCC...","...CCCCC...","..BBBBBBB.."] },
-    { "id": "maison", "name": "Petite maison", "reward": { "dice": 5, "coins": 90 }, "palette": { "R": "#E8604A", "Y": "#FFD98A", "S": "#8FD3F4", "B": "#8B5E3C" },
-      "rows": [".....RR.....","....RRRR....","...RRRRRR...","..RRRRRRRR..",".RRRRRRRRRR.","RRRRRRRRRRRR",".YYYYYYYYYY.",".YSSYYYYSSY.",".YSSYBBYSSY.",".YYYYBBYYYY."] },
-    { "id": "etoile", "name": "Étoile du soir", "reward": { "dice": 6, "coins": 130 }, "palette": { "O": "#FF9F43", "Y": "#FFD84D", "W": "#FFF6C9" },
-      "rows": [".....O.....","....OYO....","....OYO....","OOOOOYOOOOO","OYWYYYYYYYO",".OYYYYYYYO.","..OYYYYYO..",".OYYYOYYYO.",".OYYO.OYYO.",".OOO...OOO."] }
-  ]
+ "version": 1,
+ "_doc": "Niveaux du mini-jeu de cubes. rows = image (une lettre = une couleur de palette, '.' = vide). reward = lancers bonus. Ajouter un niveau = ajouter un objet.",
+ "levels": [
+  {
+   "id": "coeur",
+   "name": "Cœur doux",
+   "reward": {
+    "dice": 3,
+    "coins": 40
+   },
+   "palette": {
+    "R": "#FF5C73",
+    "P": "#FFB3C1"
+   },
+   "rows": [
+    ".RRR.RRR.",
+    "RPPRRRRRR",
+    "RPRRRRRRR",
+    "RRRRRRRRR",
+    ".RRRRRRR.",
+    "..RRRRR..",
+    "...RRR...",
+    "....R...."
+   ]
+  },
+  {
+   "id": "champi",
+   "name": "Champignon",
+   "reward": {
+    "dice": 4,
+    "coins": 60
+   },
+   "palette": {
+    "R": "#EF4F4F",
+    "W": "#FFFFFF",
+    "C": "#FFE3B8",
+    "B": "#8B5E3C"
+   },
+   "rows": [
+    "...RRRRR...",
+    ".RWWRRRRWR.",
+    "RRWWRRRWWRR",
+    "RRRRRWWRRRR",
+    "RRRRRRRRRRR",
+    "...CCCCC...",
+    "...CCCCC...",
+    "..BBBBBBB.."
+   ]
+  },
+  {
+   "id": "maison",
+   "name": "Petite maison",
+   "reward": {
+    "dice": 5,
+    "coins": 90
+   },
+   "palette": {
+    "R": "#E8604A",
+    "Y": "#FFD98A",
+    "S": "#8FD3F4",
+    "B": "#8B5E3C"
+   },
+   "rows": [
+    ".....RR.....",
+    "....RRRR....",
+    "...RRRRRR...",
+    "..RRRRRRRR..",
+    ".RRRRRRRRRR.",
+    "RRRRRRRRRRRR",
+    ".YYYYYYYYYY.",
+    ".YSSYYYYSSY.",
+    ".YSSYBBYSSY.",
+    ".YYYYBBYYYY."
+   ]
+  },
+  {
+   "id": "etoile",
+   "name": "Étoile du soir",
+   "reward": {
+    "dice": 6,
+    "coins": 130
+   },
+   "palette": {
+    "O": "#FF9F43",
+    "Y": "#FFD84D",
+    "W": "#FFF6C9"
+   },
+   "rows": [
+    ".....O.....",
+    "....OYO....",
+    "....OYO....",
+    "OOOOOYOOOOO",
+    "OYWYYYYYYYO",
+    ".OYYYYYYYO.",
+    "..OYYYYYO..",
+    ".OYYYOYYYO.",
+    ".OYYO.OYYO.",
+    ".OOO...OOO."
+   ]
+  },
+  {
+   "id": "chat",
+   "name": "Chat curieux",
+   "reward": {
+    "dice": 7,
+    "coins": 160
+   },
+   "palette": {
+    "O": "#FFA64D",
+    "K": "#4A3A4A",
+    "P": "#FF8FB8",
+    "W": "#FFF3DC"
+   },
+   "rows": [
+    "OO........OO",
+    "OOO......OOO",
+    "OOOOOOOOOOOO",
+    "OOOOOOOOOOOO",
+    "OOKKOOOOKKOO",
+    "OOKKOOOOKKOO",
+    "OOOOOPPOOOOO",
+    "OWOOOWWOOOWO",
+    ".OOOOOOOOOO.",
+    "..OOOOOOOO.."
+   ]
+  },
+  {
+   "id": "poisson",
+   "name": "Petit poisson",
+   "reward": {
+    "dice": 7,
+    "coins": 190
+   },
+   "palette": {
+    "B": "#4FB8E8",
+    "T": "#8FD8F8",
+    "K": "#3A2B3A",
+    "W": "#FFFFFF",
+    "Y": "#FFD84D"
+   },
+   "rows": [
+    "...BBBBB.....",
+    "..BBBBBBB..TT",
+    ".BBBBBBBBB.TT",
+    "BBKBBBBBBBBTT",
+    "BBBBBBBBBBTTT",
+    "BYYBBBBBBBBTT",
+    ".BYYYBBBBB.TT",
+    "..BBBBBBB....",
+    "...BBBBB....."
+   ]
+  },
+  {
+   "id": "cupcake",
+   "name": "Cupcake",
+   "reward": {
+    "dice": 8,
+    "coins": 220
+   },
+   "palette": {
+    "R": "#E8434F",
+    "P": "#FF9EC4",
+    "W": "#FFFFFF",
+    "B": "#B9774E",
+    "C": "#E3A872"
+   },
+   "rows": [
+    ".....R.....",
+    "...PPPPP...",
+    "..PPPPPPP..",
+    ".PPWPPPWPP.",
+    "PPPPPPPPPPP",
+    ".BBBBBBBBB.",
+    ".BCBCBCBCB.",
+    "..BCBCBCB..",
+    "..BBBBBBB..",
+    "...BBBBB..."
+   ]
+  },
+  {
+   "id": "fusee",
+   "name": "Fusée",
+   "reward": {
+    "dice": 8,
+    "coins": 250
+   },
+   "palette": {
+    "R": "#E8434F",
+    "W": "#FFFFFF",
+    "S": "#6FC3E8",
+    "O": "#FF9F43",
+    "Y": "#FFD84D"
+   },
+   "rows": [
+    "....R....",
+    "...RRR...",
+    "..RRRRR..",
+    "..WWWWW..",
+    "..WSSSW..",
+    "..WSSSW..",
+    "..WWWWW..",
+    ".RWWWWWR.",
+    "RRWWWWWRR",
+    "R..OOO..R",
+    "...OYO...",
+    "....Y...."
+   ]
+  },
+  {
+   "id": "tournesol",
+   "name": "Tournesol",
+   "reward": {
+    "dice": 9,
+    "coins": 290
+   },
+   "palette": {
+    "Y": "#FFD84D",
+    "B": "#8B5E3C",
+    "G": "#58C48A"
+   },
+   "rows": [
+    "....YYY....",
+    "..YYYYYYY..",
+    ".YYYBBBYYY.",
+    ".YYBBBBBYY.",
+    ".YYBBBBBYY.",
+    ".YYYBBBYYY.",
+    "..YYYYYYY..",
+    ".....G.....",
+    "..GG.G.....",
+    "...GGGG....",
+    ".....G....."
+   ]
+  },
+  {
+   "id": "sapin",
+   "name": "Sapin de fête",
+   "reward": {
+    "dice": 10,
+    "coins": 340
+   },
+   "palette": {
+    "G": "#3AAE6E",
+    "R": "#E8434F",
+    "Y": "#FFD84D",
+    "B": "#8B5E3C",
+    "W": "#FFFFFF"
+   },
+   "rows": [
+    ".....Y.....",
+    ".....G.....",
+    "....GGG....",
+    "...GGRGG...",
+    "....GGG....",
+    "...GGGGG...",
+    "..GGGGRGG..",
+    ".GGRGGGGGG.",
+    "...GGGGG...",
+    "....BBB....",
+    "....BBB...."
+   ]
+  }
+ ]
 }

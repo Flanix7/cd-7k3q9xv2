@@ -145,6 +145,73 @@
      }
     }
    ]
+  },
+  {
+   "id": "happy_hour",
+   "name": "Happy hour douillette",
+   "icon": "sparkles",
+   "color": "#FFC4D6",
+   "type": "boost",
+   "desc": "Tous les jours de 18h à 21h : toutes les pièces gagnées sur les cases sont doublées !",
+   "schedule": {
+    "kind": "daily",
+    "hour": 18,
+    "durationH": 3
+   },
+   "boost": {
+    "coinMul": 2
+   },
+   "milestones": []
+  },
+  {
+   "id": "pique_nique",
+   "name": "Pique-nique du dimanche",
+   "icon": "gift",
+   "color": "#BFE8D0",
+   "type": "progress",
+   "desc": "Chaque dimanche de 10h à 22h : cadeaux, thé et stickers rapportent des paniers.",
+   "schedule": {
+    "kind": "weekly",
+    "day": 0,
+    "hour": 10,
+    "durationH": 12
+   },
+   "points": {
+    "landOn": {
+     "gift": 8,
+     "tea": 10,
+     "sticker": 6,
+     "clover": 6
+    },
+    "minigame": 5
+   },
+   "milestones": [
+    {
+     "pts": 20,
+     "reward": {
+      "coins": 200
+     }
+    },
+    {
+     "pts": 50,
+     "reward": {
+      "dice": 6
+     }
+    },
+    {
+     "pts": 90,
+     "reward": {
+      "pack": 1
+     }
+    },
+    {
+     "pts": 140,
+     "reward": {
+      "dice": 15,
+      "coins": 600
+     }
+    }
+   ]
   }
  ]
 }

@@ -4,7 +4,7 @@ import { sfx } from './audio.js';
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 export const h = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
-export const fmt = (n) => Math.round(n).toLocaleString('fr-FR').replace(/\u202f/g, ' ');
+export const fmt = (n) => n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 1 : 2).replace('.', ',').replace(/,?0+$/, '') + ' M' : n >= 1e5 ? Math.round(n / 1e3) + ' k' : Math.round(n).toLocaleString('fr-FR').replace(/\u202f/g, ' ');
 export const fmtTime = (ms) => { const s = Math.max(0, Math.floor(ms / 1000)); const d = Math.floor(s / 86400), hh = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60; const p = n => String(n).padStart(2, '0'); return d > 0 ? `${d}j ${p(hh)}h` : `${p(hh)}:${p(m)}:${p(ss)}`; };
 export const fmtMS = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
 export const vibrate = (ms) => { if (S && S.settings.vibe && navigator.vibrate) try { navigator.vibrate(ms); } catch { } };

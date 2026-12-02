@@ -1,0 +1,8 @@
+{
+  "_doc": "Connexion Facebook + amis. Mettre enabled:true quand la config ci-dessous est remplie (voir SOCIAL_SETUP.md). Ces valeurs sont des PLACEHOLDERS : aucune clé secrète ici. (La config web Firebase et l'App ID Facebook sont publics par nature ; le secret de l'app Facebook ne va JAMAIS dans le jeu.)",
+  "enabled": false,
+  "provider": "firebase",
+  "facebook": { "appId": "YOUR_FACEBOOK_APP_ID", "version": "v21.0", "scope": ["public_profile", "user_friends"] },
+  "firebase": { "apiKey": "YOUR_FIREBASE_WEB_API_KEY", "authDomain": "YOUR_PROJECT.firebaseapp.com", "projectId": "YOUR_PROJECT", "appId": "YOUR_FIREBASE_APP_ID" },
+  "supabase": { "url": "", "anonKey": "" }
+}

@@ -1,10 +1,10 @@
 // Cozy Dice — core: config (JSON), save state, bus, events, quests, team, stickers.
 export const CFG = {};
-export const VERSION = '0.1.0';
+export const VERSION = '0.2.0';
 const KEY = 'cozydice.save.v2';
 
 export async function loadConfig() {
-  const names = ['boards', 'levels', 'events', 'economy', 'stickers', 'team'];
+  const names = ['boards', 'levels', 'events', 'economy', 'stickers', 'team', 'social'];
   const res = await Promise.all(names.map(n => fetch(`data/${n}.json`, { cache: 'no-cache' }).then(r => r.json())));
   names.forEach((n, i) => CFG[n] = res[i]);
 }
@@ -26,7 +26,7 @@ function fresh() {
     mult: 1, miniIdx: 0, settings: { music: true, sfx: true, musicVol: .5, sfxVol: .8, vibe: true },
     events: {}, quests: { day: '', ids: [], prog: {}, claimed: {} }, daily: { last: '', streak: 0 },
     stickers: {}, setsClaimed: {}, packs: 0, team: { week: '', mine: 0, claimed: [], giftDay: '', sent: {}, got: 0 },
-    shop: { freePack: '', hat: 'none', owned: ['none'] },
+    social: null, shop: { freePack: '', hat: 'none', owned: ['none'] },
     stats: { rolls: 0, coins: 0, laps: 0, minis: 0, builds: 0, tiles: 0, stickers: 0 }, welcomed: false, created: Date.now()
   };
 }
@@ -68,6 +68,7 @@ export function addXp(n) {
   while (S.xp >= xpNeeded()) { S.xp -= xpNeeded(); S.level++; const r = { dice: CFG.economy.levelUp.dice, coins: CFG.economy.levelUp.coinsPerLevel * S.level }; applyReward(r, true); ups.push({ level: S.level, reward: r }); }
   save(); emit('hud'); if (ups.length) emit('levelup', ups); return ups;
 }
+export const priceScale = () => Math.max(1, Math.round(world().coinBase / 40 * 2));
 export function applyReward(r, silentHud) {
   if (r.dice) S.dice += r.dice;
   if (r.coins) { S.coins += r.coins; S.stats.coins += r.coins; questProg('coins', r.coins); eventProg('coins', r.coins); }
@@ -96,10 +97,11 @@ export function eventState(ev, now = Date.now()) {
   return { ev, ...o, active, key, left: active ? o.end - now : o.start - now };
 }
 export const allEvents = () => CFG.events.events.map(e => eventState(e));
+export function coinMul() { let m = 1; for (const st of allEvents()) if (st.active && st.ev.boost && st.ev.boost.coinMul) m *= st.ev.boost.coinMul; return m; }
 export function evData(key) { return S.events[key] ||= { pts: 0, claimed: [], carry: 0 }; }
 export function eventProg(source, n = 1, sub = '') {
   for (const st of allEvents()) {
-    if (!st.active) continue; const p = st.ev.points || {}; let add = 0; const d = evData(st.key);
+    if (!st.active || !st.ev.points) continue; const p = st.ev.points || {}; let add = 0; const d = evData(st.key);
     if (source === 'landOn') add = (p.landOn && p.landOn[sub]) || 0;
     else if (source === 'coins') { if (p.coins) { d.carry += n * p.coins / 10; add = Math.floor(d.carry); d.carry -= add; } }
     else if (p[source]) add = p[source] * (source === 'minigame' ? n : 1);

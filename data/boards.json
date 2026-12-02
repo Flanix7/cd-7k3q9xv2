@@ -55,9 +55,9 @@
      "name": "Maisonnette",
      "kind": "cottage",
      "costs": [
-      60,
-      140,
-      260
+      80,
+      200,
+      360
      ],
      "colors": {
       "wall": "#FFE0B0",
@@ -70,9 +70,9 @@
      "name": "Boulangerie",
      "kind": "bakery",
      "costs": [
-      80,
-      170,
-      300
+      110,
+      240,
+      420
      ],
      "colors": {
       "wall": "#FFD3A0",
@@ -85,9 +85,9 @@
      "name": "Moulin à vent",
      "kind": "windmill",
      "costs": [
-      100,
-      200,
-      340
+      140,
+      280,
+      480
      ],
      "colors": {
       "wall": "#F4EBDD",
@@ -100,9 +100,9 @@
      "name": "Puits aux vœux",
      "kind": "well",
      "costs": [
-      50,
-      120,
-      220
+      70,
+      170,
+      310
      ],
      "colors": {
       "wall": "#C9C2B8",
@@ -115,9 +115,9 @@
      "name": "Petit clocher",
      "kind": "bell",
      "costs": [
-      120,
-      240,
-      400
+      170,
+      340,
+      560
      ],
      "colors": {
       "wall": "#F4EBDD",
@@ -186,9 +186,9 @@
      "name": "Cabane de plage",
      "kind": "hut",
      "costs": [
-      150,
-      350,
-      650
+      450,
+      1050,
+      1950
      ],
      "colors": {
       "wall": "#FFD9A0",
@@ -201,9 +201,9 @@
      "name": "Bar à jus",
      "kind": "parasol",
      "costs": [
-      200,
-      420,
-      750
+      600,
+      1250,
+      2250
      ],
      "colors": {
       "wall": "#FFF0D6",
@@ -216,9 +216,9 @@
      "name": "Phare rayé",
      "kind": "lighthouse",
      "costs": [
-      250,
-      500,
-      850
+      750,
+      1500,
+      2550
      ],
      "colors": {
       "wall": "#FFF8EA",
@@ -231,9 +231,9 @@
      "name": "Barque colorée",
      "kind": "boat",
      "costs": [
-      130,
-      300,
-      560
+      390,
+      900,
+      1700
      ],
      "colors": {
       "wall": "#6FA8DC",
@@ -246,9 +246,9 @@
      "name": "Palmeraie",
      "kind": "palm",
      "costs": [
-      300,
-      600,
-      1000
+      900,
+      1800,
+      3000
      ],
      "colors": {
       "wall": "#8B5E3C",
@@ -313,9 +313,9 @@
      "name": "Chalet fumant",
      "kind": "cabin",
      "costs": [
-      400,
-      900,
-      1600
+      2000,
+      4500,
+      8000
      ],
      "colors": {
       "wall": "#C98B5B",
@@ -328,9 +328,9 @@
      "name": "Igloo lumineux",
      "kind": "igloo",
      "costs": [
-      450,
-      950,
-      1700
+      2250,
+      4750,
+      8500
      ],
      "colors": {
       "wall": "#F4F7FF",
@@ -343,9 +343,9 @@
      "name": "Grand sapin",
      "kind": "pine",
      "costs": [
-      500,
-      1000,
-      1800
+      2500,
+      5000,
+      9000
      ],
      "colors": {
       "wall": "#8B5E3C",
@@ -358,9 +358,9 @@
      "name": "Bonhomme de neige",
      "kind": "snowman",
      "costs": [
-      350,
-      800,
-      1400
+      1750,
+      4000,
+      7000
      ],
      "colors": {
       "wall": "#FFFFFF",
@@ -373,9 +373,9 @@
      "name": "Observatoire",
      "kind": "tower",
      "costs": [
-      600,
-      1200,
-      2100
+      3000,
+      6000,
+      10500
      ],
      "colors": {
       "wall": "#8E9BD9",
@@ -387,6 +387,264 @@
    "completeReward": {
     "dice": 25,
     "coins": 2000
+   }
+  },
+  {
+   "id": "foret",
+   "name": "Forêt Dorée",
+   "tagline": "Feuilles qui craquent et confiture maison",
+   "theme": {
+    "sky1": "#FFD9A8",
+    "sky2": "#FFF3DC",
+    "ground": "#C9D86B",
+    "ground2": "#A9C24F",
+    "tile": "#FFF8EA",
+    "tileAlt": "#FFE0B5",
+    "accent": "#F08A3C",
+    "deco": "tree",
+    "foliage": [
+     "#F7B267",
+     "#E8894A"
+    ]
+   },
+   "coinBase": 600,
+   "tiles": [
+    "start",
+    "coin",
+    "gift",
+    "sticker",
+    "coin",
+    "star",
+    "coin",
+    "coin",
+    "mini",
+    "coin",
+    "chest",
+    "coin",
+    "mystery",
+    "coin",
+    "tea",
+    "coin",
+    "clover",
+    "coin",
+    "gift",
+    "star",
+    "coin",
+    "sticker",
+    "chest",
+    "coin",
+    "mystery",
+    "coin",
+    "coin",
+    "coin"
+   ],
+   "buildings": [
+    {
+     "id": "cabane_arbre",
+     "name": "Cabane dans l'arbre",
+     "kind": "treehouse",
+     "costs": [
+      7650,
+      17000,
+      30600
+     ],
+     "colors": {
+      "wall": "#FFD9A0",
+      "roof": "#F0A04B",
+      "accent": "#FFD08A"
+     }
+    },
+    {
+     "id": "confiture",
+     "name": "Confiturerie",
+     "kind": "bakery",
+     "costs": [
+      8500,
+      18700,
+      32300
+     ],
+     "colors": {
+      "wall": "#FFD0B0",
+      "roof": "#C0583B",
+      "accent": "#B76BDA"
+     }
+    },
+    {
+     "id": "chene",
+     "name": "Grand chêne",
+     "kind": "tree",
+     "costs": [
+      6800,
+      15300,
+      27200
+     ],
+     "colors": {
+      "wall": "#8B5E3C",
+      "roof": "#E8894A",
+      "accent": "#F7B267"
+     }
+    },
+    {
+     "id": "bucherons",
+     "name": "Chalet des bûcherons",
+     "kind": "cottage",
+     "costs": [
+      10200,
+      22100,
+      37400
+     ],
+     "colors": {
+      "wall": "#C98B5B",
+      "roof": "#8B4A2B",
+      "accent": "#FFC83D"
+     }
+    },
+    {
+     "id": "fontaine_glands",
+     "name": "Puits aux glands",
+     "kind": "well",
+     "costs": [
+      5950,
+      13600,
+      23800
+     ],
+     "colors": {
+      "wall": "#B8A58F",
+      "roof": "#C0583B",
+      "accent": "#F7B267"
+     }
+    }
+   ],
+   "completeReward": {
+    "dice": 30,
+    "coins": 4500
+   }
+  },
+  {
+   "id": "dunes",
+   "name": "Oasis des Dunes",
+   "tagline": "Soleil doux et étoiles du désert",
+   "theme": {
+    "sky1": "#FFE3B0",
+    "sky2": "#FFF5DA",
+    "ground": "#F7D58B",
+    "ground2": "#EDBF6B",
+    "tile": "#FFFBEF",
+    "tileAlt": "#FFE9C0",
+    "accent": "#E86F9A",
+    "deco": "palm"
+   },
+   "coinBase": 1500,
+   "tiles": [
+    "start",
+    "coin",
+    "star",
+    "coin",
+    "mystery",
+    "coin",
+    "gift",
+    "coin",
+    "mini",
+    "sticker",
+    "coin",
+    "chest",
+    "coin",
+    "clover",
+    "tea",
+    "coin",
+    "coin",
+    "star",
+    "coin",
+    "gift",
+    "coin",
+    "chest",
+    "chest",
+    "coin",
+    "sticker",
+    "mystery",
+    "coin",
+    "coin"
+   ],
+   "buildings": [
+    {
+     "id": "tente",
+     "name": "Tente des étoiles",
+     "kind": "tent",
+     "costs": [
+      26000,
+      57200,
+      101400
+     ],
+     "colors": {
+      "wall": "#FFEBD0",
+      "roof": "#E86F9A",
+      "accent": "#E86F9A"
+     }
+    },
+    {
+     "id": "pyramide",
+     "name": "Petite pyramide",
+     "kind": "pyramid",
+     "costs": [
+      33800,
+      70200,
+      119600
+     ],
+     "colors": {
+      "wall": "#F2CF8A",
+      "roof": "#D9A854",
+      "accent": "#7A5CFF"
+     }
+    },
+    {
+     "id": "cactus",
+     "name": "Cactus fleuri",
+     "kind": "cactus",
+     "costs": [
+      20800,
+      46800,
+      83200
+     ],
+     "colors": {
+      "wall": "#8B5E3C",
+      "roof": "#58C48A",
+      "accent": "#FF7BA8"
+     }
+    },
+    {
+     "id": "puits_oasis",
+     "name": "Puits de l'oasis",
+     "kind": "well",
+     "costs": [
+      23400,
+      52000,
+      91000
+     ],
+     "colors": {
+      "wall": "#E5C99A",
+      "roof": "#17B8A6",
+      "accent": "#8FD3F4"
+     }
+    },
+    {
+     "id": "palmier_or",
+     "name": "Palmeraie dorée",
+     "kind": "palm",
+     "costs": [
+      39000,
+      80600,
+      135200
+     ],
+     "colors": {
+      "wall": "#A8714A",
+      "roof": "#3EC58F",
+      "accent": "#FFC83D"
+     }
+    }
+   ],
+   "completeReward": {
+    "dice": 40,
+    "coins": 10000
    }
   }
  ]

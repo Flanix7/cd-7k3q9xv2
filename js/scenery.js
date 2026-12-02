@@ -29,6 +29,11 @@ const K = {
   igloo: (s, c) => `${shade(50, 91, 36)}${pa('M10 88 A40 40 0 0 1 90 88Z', c.wall)}<path d="M18 74H82M24 60H76M36 48H64M50 88V48M32 88V74M68 88V74M40 74V60M60 74V60M26 74V88M74 74V88" stroke="rgba(120,150,200,.55)" stroke-width="2" fill="none"/><path d="M10 88 A40 40 0 0 1 90 88" fill="none" ${st()}/>${pa('M36 88 V76 a14 14 0 0 1 28 0 V88Z', s > 1 ? '#FFE890' : '#7A8FCC')}<path d="M36 88V76a14 14 0 0 1 28 0V88" fill="none" ${st()}/>${s > 1 ? `<circle cx="50" cy="78" r="16" fill="url(#gGlow)"/>` : ''}${s > 2 ? spk(16, 38) + spk(86, 42, 5) + `<path d="M50 46v-10" stroke="${O}" stroke-width="2"/><path class="flag" d="M50 36l12 4-12 5z" fill="${c.accent}" stroke="${O}" stroke-width="1.400" stroke-linejoin="round"/>` : ''}`,
   pine: (s, c) => `${shade(50, 91, 26)}${R(44, 70, 12, 20, 3, c.wall)}${P('18,76 50,40 82,76', c.roof)}${P('24,56 50,24 76,56', c.roof)}${P('32,38 50,8 68,38', c.roof)}<path d="M30 74 L38 66M62 54 L70 60M44 36 L50 26" stroke="rgba(255,255,255,.9)" stroke-width="6" stroke-linecap="round"/>${s > 1 ? [[36, 62], [62, 66], [46, 46], [58, 34], [44, 24]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="3.400" fill="${['#FF7B5C', '#FFD84D', '#FF8FB8'][i % 3]}" stroke="${O}" stroke-width="1.200"/>`).join('') : ''}${s > 2 ? `<path d="M50 8l2.400 5 5.400.7-4 3.700 1 5.400-4.800-2.700-4.800 2.700 1-5.400-4-3.700 5.400-.7z" fill="#FFD84D" stroke="#C9921E" stroke-width="1.200" stroke-linejoin="round"/>` + spk(18, 30) + spk(84, 44, 5) : ''}`,
   snowman: (s, c) => `${shade(50, 91, 28)}${C(50, 72, 18, c.wall)}${C(50, 44, 13, c.wall)}<path d="M38 52 Q50 60 62 52" fill="none" stroke="${s > 1 ? c.accent : '#E8604A'}" stroke-width="6" stroke-linecap="round"/>${R(36, 22, 28, 5, 2.500, c.roof)}${R(40, 8, 20, 16, 4, c.roof)}<rect x="40" y="19" width="20" height="4" fill="${c.accent}" opacity=".9"/>${C(45, 42, 1.800, O)}${C(55, 42, 1.800, O)}<path d="M50 46 l12 3 -12 3z" fill="#FF9E3D" stroke="${O}" stroke-width="1.400" stroke-linejoin="round"/>${C(50, 66, 2, O)}${C(50, 74, 2, O)}${C(50, 82, 2, O)}<path d="M33 62 L16 52M67 62 L84 52" stroke="#8B5E3C" stroke-width="3" stroke-linecap="round"/>${s > 2 ? spk(16, 34) + spk(86, 30, 5) + `<circle cx="86" cy="76" r="4" fill="#FFD84D" stroke="${O}" stroke-width="1.200"/>` : ''}`,
+  treehouse: (s, c) => `${shade(50, 91, 30)}${R(42, 40, 16, 50, 4, '#9B6B45')}${E(50, 30, 38, 26, c.roof)}${E(34, 22, 18, 14, c.accent, 'stroke="none" opacity=".55"')}${R(30, 40, 40, 28, 5, c.wall)}${P('26,42 50,22 74,42', '#C0583B')}${R(44, 50, 12, 18, 6, '#8B5E3C')}${R(33, 48, 9, 9, 2, '#FFE890')}${R(58, 48, 9, 9, 2, '#FFE890')}<path d="M56 78 L70 90M44 78 L30 90" stroke="${O}" stroke-width="3" stroke-linecap="round"/>${s > 1 ? bunting(26, 74, 70, ['#FFD84D', '#FF7B5C', '#FFF8EA']) : ''}${s > 2 ? spk(14, 22) + spk(88, 30, 5) + `<circle cx="50" cy="18" r="3.4" fill="#FFD84D" stroke="${O}" stroke-width="1.200"/>` : ''}`,
+  tree: (s, c) => `${shade(50, 91, 30)}${R(43, 56, 14, 34, 4, c.wall)}${E(50, 38, 36, 30, c.roof)}${E(36, 28, 18, 14, c.accent, 'stroke="none" opacity=".6"')}${E(66, 46, 14, 11, c.accent, 'stroke="none" opacity=".35"')}${s > 1 ? [[34, 40], [60, 28], [66, 50], [44, 52]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="3.200" fill="${['#FF7B5C', '#FFD84D'][i % 2]}" stroke="${O}" stroke-width="1.200"/>`).join('') : ''}${s > 2 ? `<path d="M36 70q14 6 28 0" stroke="#FFD84D" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="2 6"/>` + spk(14, 28) + spk(88, 34, 5) + spk(80, 70) : ''}`,
+  tent: (s, c) => `${shade(50, 91, 38)}${P('8,89 50,20 92,89', c.wall)}${P('50,20 92,89 66,89 50,52', c.roof, 'opacity=".28"')}<path d="M8 89L50 20L92 89" fill="none" ${st()}/>${pa('M38 89 L50 54 L62 89Z', '#7A4A2A')}${[0, 1, 2, 3].map(i => `<path d="M${22 + i * 5} ${70 - i * 12} L${78 - i * 5} ${70 - i * 12}" stroke="${c.accent}" stroke-width="3" opacity=".9"/>`).join('')}<path d="M50 20v-10" stroke="${O}" stroke-width="2"/><path class="flag" d="M50 10l12 4-12 5z" fill="${c.accent}" stroke="${O}" stroke-width="1.400" stroke-linejoin="round"/>${s > 1 ? `<circle cx="84" cy="84" r="4" fill="#FFD84D" stroke="${O}" stroke-width="1.200"/>` : ''}${s > 2 ? spk(14, 34) + spk(88, 40, 5) : ''}`,
+  pyramid: (s, c) => `${shade(50, 91, 40)}${P('6,89 50,18 94,89', c.wall)}${P('50,18 94,89 62,89', c.roof, 'opacity=".5"')}<path d="M18 68H82M30 48H70M40 33H60" stroke="rgba(120,80,40,.25)" stroke-width="2"/>${pa('M42 89 V74 a8 8 0 0 1 16 0 V89Z', '#6B4A30')}${s > 1 ? `<path d="M50 18l0 -8" stroke="${O}" stroke-width="2"/><circle cx="50" cy="8" r="3.600" fill="${c.accent}" stroke="${O}" stroke-width="1.400"/>` : ''}${s > 2 ? spk(14, 40) + spk(90, 48, 5) + spk(50, 4, 5) : ''}`,
+  cactus: (s, c) => `${shade(50, 91, 26)}<ellipse cx="50" cy="86" rx="24" ry="8" fill="#E8C078" ${st(1.600)}/>${R(40, 24, 20, 62, 10, c.roof)}${R(18, 40, 12, 28, 6, c.roof)}${R(22, 56, 24, 12, 6, c.roof)}${R(70, 32, 12, 26, 6, c.roof)}${R(54, 46, 28, 12, 6, c.roof)}<path d="M46 34v44M26 46v14M76 38v14" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round"/>${s > 1 ? `<circle cx="50" cy="22" r="6" fill="${c.accent}" stroke="${O}" stroke-width="1.400"/><circle cx="76" cy="30" r="4" fill="${c.accent}" stroke="${O}" stroke-width="1.200"/>` : ''}${s > 2 ? spk(14, 28) + spk(88, 24, 5) + `<circle cx="22" cy="38" r="4" fill="#FFD84D" stroke="${O}" stroke-width="1.200"/>` : ''}`,
   tower: (s, c) => `${shade(50, 91, 30)}${P('34,89 66,89 62,36 38,36', c.wall)}<path d="M38 56H62M36 74H64" stroke="rgba(255,255,255,.35)" stroke-width="2"/>${R(30, 28, 40, 9, 4, '#6B77BF')}${pa('M32 28 A18 18 0 0 1 68 28Z', c.roof)}<path d="M52 12 L74 2 L78 8 L58 20Z" fill="#B79AEE" ${st(1.800)}/>${R(44, 72, 12, 17, 6, '#A8714A')}${R(46, 48, 8, 10, 4, s > 1 ? '#FFE890' : '#BDE6F5')}${s > 1 ? spk(24, 14) + spk(80, 22, 5) : ''}${s > 2 ? spk(14, 40) + spk(88, 50) + `<circle cx="50" cy="20" r="3" fill="#FFD84D"/>` : ''}`
 };
 function palmBody(c) {
@@ -63,6 +68,7 @@ export const SLOTS = [[50, 40], [176, 40], [14, 160], [202, 160], [108, 238]];
 export function villageScene(world, stages, { interactive = false, scale = 1 } = {}) {
   const th = world.theme;
   const dec = th.deco || 'tree';
+  const f1 = (th.foliage || [th.ground, th.ground2])[0], f2 = (th.foliage || [th.ground, th.ground2])[1];
   const pth = (d) => `<path d="${d}" fill="none" stroke="#E6D3A6" stroke-width="19" stroke-linecap="round" opacity=".9"/><path d="${d}" fill="none" stroke="#F8ECCB" stroke-width="13" stroke-linecap="round"/>`;
   const path = pth('M96 118 Q110 150 124 176') + pth('M224 118 Q206 150 178 176') + pth('M70 238 Q96 214 114 204') + pth('M244 238 Q208 214 186 204') + pth('M150 228 L150 300') + `<ellipse cx="150" cy="196" rx="58" ry="28" fill="none" stroke="#E6D3A6" stroke-width="19"/><ellipse cx="150" cy="196" rx="58" ry="28" fill="none" stroke="#F8ECCB" stroke-width="13"/>`;
   const trees = [[-8, 120, .5], [250, 110, .55], [258, 270, .5], [-6, 290, .5], [118, 4, .4], [236, 330, .55], [2, 340, .5]];
@@ -74,7 +80,7 @@ export function villageScene(world, stages, { interactive = false, scale = 1 } =
   ${path}${fountain(150, 190)}`;
   [[24, 20], [262, 330], [30, 318], [268, 130]].forEach(([x, y], i) => s += bush(x, y, 1));
   s += rock(70, 340) + rock(236, 300, .8) + flowers(250, 90) + flowers(30, 100) + flowers(60, 300) + flowers(214, 318);
-  s += trees.slice(0, 3).map(([x, y, sc]) => treeSvg(dec, x, y, sc, th.ground, th.ground2)).join('');
+  s += trees.slice(0, 3).map(([x, y, sc]) => treeSvg(dec, x, y, sc, f1, f2)).join('');
   // buildings sorted by y for depth
   const bs = world.buildings.map((b, i) => ({ b, i, p: SLOTS[i] || [150, 200] })).sort((a, b) => a.p[1] - b.p[1]);
   for (const { b, i, p } of bs) {
@@ -82,7 +88,7 @@ export function villageScene(world, stages, { interactive = false, scale = 1 } =
     const sz = 84;
     s += `<g class="slot ${stg >= 1 ? 'built' : 'empty'}" data-b="${b.id}" transform="translate(${p[0]} ${p[1]}) scale(${sz / 100})">${building(b.kind, stg, b.colors, th)}${interactive ? `<rect x="0" y="0" width="100" height="100" fill="transparent"/>` : ''}</g>`;
   }
-  s += trees.slice(3).map(([x, y, sc]) => treeSvg(dec, x, y, sc, th.ground, th.ground2)).join('');
+  s += trees.slice(3).map(([x, y, sc]) => treeSvg(dec, x, y, sc, f1, f2)).join('');
   s += `</svg>`;
   return s;
 }
@@ -91,6 +97,6 @@ export function villageScene(world, stages, { interactive = false, scale = 1 } =
 export function islandDecor(world) {
   const th = world.theme;
   const dec = th.deco || 'tree';
-  const t = (x, y, s) => treeSvg(dec, x, y, s, th.ground, th.ground2);
+  const t = (x, y, s) => treeSvg(dec, x, y, s, (th.foliage || [th.ground, th.ground2])[0], (th.foliage || [th.ground, th.ground2])[1]);
   return `<svg viewBox="0 0 390 560" class="isl-decor" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">${t(-6, 6, .62)}${t(300, -4, .62)}${t(326, 440, .6)}${t(-10, 450, .62)}${t(70, -14, .42)}${t(250, 6, .44)}${bush(8, 130)}${bush(340, 100)}${flowers(30, 520)}${flowers(330, 520)}${flowers(8, 300)}${flowers(358, 250)}${rock(60, 538)}${rock(320, 540, .9)}</svg>`;
 }

@@ -1,7 +1,7 @@
-import { CFG, S, world, wstate, addCoins, addDice, addXp, applyReward, eventProg, questProg, teamAddPoints, rollSticker, grantSticker, save, emit, on } from './core.js';
+import { CFG, S, coinMul, world, wstate, addCoins, addDice, addXp, applyReward, eventProg, questProg, teamAddPoints, rollSticker, grantSticker, save, emit, on } from './core.js';
 import { icon, mascot, tileIconName } from './art.js';
 import { villageScene, islandDecor } from './scenery.js';
-import { $, h, fmt, sleep, toast, fly, reward, modal, vibrate, confetti, stickerCard } from './ui.js';
+import { $, h, fmt, flyIcon, sleep, toast, fly, reward, modal, vibrate, confetti, stickerCard } from './ui.js';
 import { sfx } from './audio.js';
 import { playShooter } from './shooter.js';
 
@@ -42,7 +42,7 @@ export function renderBoard() {
   root.innerHTML = `<div class="boardwrap"><div class="board" id="board">
     <div class="isl"></div>${islandDecor(w)}
     <div class="track"></div><div class="meadow" id="meadow"></div>${tiles}
-    <div class="token" id="token">${mascot({ hat: S.shop.hat })}</div>
+    <div class="token" id="token"><span class="tshadow"></span>${mascot({ hat: S.shop.hat })}</div>
     <div class="dieStage" id="dieStage"><div class="dieShadow"></div><div id="dieJump"><div class="die3d"><div class="cube" id="cube">${faces}</div></div></div></div>
     <div class="rollres" id="rollres"></div>
   </div></div>`;
@@ -52,7 +52,7 @@ export function renderScene() {
   const w = world(), ws = wstate(); const m = $('#meadow'); if (!m) return;
   m.innerHTML = villageScene(w, ws.b);
 }
-export function setHat() { const t = $('#token'); if (t) t.innerHTML = mascot({ hat: S.shop.hat }); }
+export function setHat() { const t = $('#token'); if (t) t.innerHTML = '<span class="tshadow"></span>' + mascot({ hat: S.shop.hat }); }
 function markCur() { document.querySelectorAll('#board .tile.cur').forEach(e => e.classList.remove('cur')); const t = document.querySelector(`#board .tile[data-i="${pos}"]`); if (t) t.classList.add('cur'); }
 
 function showDie(on) { $('#dieStage').classList.toggle('on', on); }
@@ -83,20 +83,21 @@ export async function roll() {
     await sleep(230);
     if (pos === 0) await passStart(m, w);
   }
-  tok.classList.add('land'); setTimeout(() => tok.classList.remove('land'), 400); markCur(); save();
+  tok.classList.add('land'); setTimeout(() => tok.classList.remove('land'), 400); markCur(); { const te = document.querySelector(`#board .tile[data-i="${pos}"]`); te.classList.remove('ripple'); void te.offsetWidth; te.classList.add('ripple'); } save();
   S.stats.tiles++; await landOn(w.tiles[pos], m, w);
   rolling = false; $('#rollBtn').classList.remove('rolling'); save(); emit('hud');
 }
 async function passStart(m, w) {
-  S.stats.laps++; const r = { coins: w.coinBase * CFG.economy.passStart.coinsMul * m, dice: CFG.economy.passStart.dice };
-  applyReward(r); sfx.coins(); const [x, y] = tilePoint(0); fly(`${icon('coin')}+${fmt(r.coins)}`, x, y - 10); setTimeout(() => fly(`${icon('die')}+${r.dice}`, x, y - 36), 250); await sleep(450);
+  S.stats.laps++; const r = { coins: w.coinBase * coinMul() * CFG.economy.passStart.coinsMul * m, dice: CFG.economy.passStart.dice };
+  applyReward(r); sfx.coins(); const [x, y] = tilePoint(0); flyIcon('coin', x, y, $('#coinPill'), 6); fly(`${icon('coin')}+${fmt(r.coins)}`, x, y - 10); setTimeout(() => fly(`${icon('die')}+${r.dice}`, x, y - 36), 250); await sleep(450);
 }
+const coinFx = (n) => { const [x, y] = tilePoint(pos); flyIcon('coin', x, y + 10, $('#coinPill'), n); };
 const flyAt = (html) => { const [x, y] = tilePoint(pos); fly(html, x, y - 6); };
 async function landOn(type, m, w) {
-  const base = w.coinBase * m; eventProg('landOn', 1, type);
+  const base = w.coinBase * m * coinMul(); eventProg('landOn', 1, type);
   switch (type) {
-    case 'start': { const c = base * 3; addCoins(c); sfx.coins(); flyAt(`${icon('coin')}+${fmt(c)}`); await sleep(500); break; }
-    case 'coin': { const c = base * rnd(1, 3); addCoins(c); sfx.coin(); flyAt(`${icon('coin')}+${fmt(c)}`); await sleep(550); break; }
+    case 'start': { const c = base * 3; addCoins(c); sfx.coins(); flyAt(`${icon('coin')}+${fmt(c)}`); coinFx(7); await sleep(600); break; }
+    case 'coin': { const c = base * rnd(1, 3); addCoins(c); sfx.coin(); flyAt(`${icon('coin')}+${fmt(c)}`); coinFx(3 + Math.round(c / base * 1.5)); await sleep(650); break; }
     case 'clover': { const c = base * 8; addCoins(c); await reward({ title: 'Trèfle porte-bonheur !', sub: 'La chance te sourit.', art: icon('clover'), reward: { coins: c } }); break; }
     case 'star': { applyReward({ xp: 30 * m }); sfx.reward(); flyAt(`${icon('star')}+${30 * m} XP`); await sleep(650); break; }
     case 'gift': { const r = Math.random() < .6 ? { dice: 2 } : { coins: base * 3 }; applyReward(r); await reward({ title: 'Un cadeau !', sub: 'Quelqu\'un a pensé à toi.', art: icon('gift'), reward: r }); break; }

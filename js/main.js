@@ -3,7 +3,8 @@ import { icon, mascot } from './art.js';
 import { $, $$, h, fmt, fmtMS, fmtTime, toast, modal, bump, sleep, vibrate, reward, confetti } from './ui.js';
 import { sfx, unlock, applySettings } from './audio.js';
 import { renderBoard, setupBoardEvents, layout, isRolling } from './board.js';
-import { renderVillage, refreshVillageBadges } from './village.js';
+import { renderVillage, refreshVillageBadges, setViewWorld } from './village.js';
+import { playShooter } from './shooter.js';
 import { checkUpdates } from './update.js';
 import { renderEvents, renderTeam, renderShop, openAlbum, openProfile, openSettings, showDaily } from './screens.js';
 
@@ -13,14 +14,14 @@ const renderers = { board: () => { layout(); }, village: renderVillage, team: re
 
 export function go(name) {
   cur = name; $$('.screen').forEach(s => s.classList.toggle('on', s.id === 'scr-' + name)); document.body.classList.toggle('is-board', name === 'board');
-  $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.s === name)); renderers[name] && renderers[name](); if (name === 'board') requestAnimationFrame(layout); updateBadges();
+  $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.s === name)); if (name === 'village') setViewWorld(S.world); renderers[name] && renderers[name](); if (name === 'board') requestAnimationFrame(layout); updateBadges();
 }
 function buildNav() {
   $('#nav').innerHTML = NAV.map(([id, label, ic]) => `<button data-s="${id}"><span class="ni">${icon(ic)}</span>${label}<span class="nbadge hidden" id="nb-${id}"></span></button>`).join('');
   $$('#nav button').forEach(b => b.onclick = () => { if (isRolling()) return; sfx.tap(); go(b.dataset.s); });
 }
 function claimableEvents() {
-  let n = 0; for (const st of allEvents()) { if (!st.active) continue; const d = evData(st.key); st.ev.milestones.forEach((m, i) => { if (d.pts >= m.pts && !d.claimed.includes(i)) n++; }); } return n;
+  let n = 0; for (const st of allEvents()) { if (!st.active || !st.ev.milestones.length) continue; const d = evData(st.key); st.ev.milestones.forEach((m, i) => { if (d.pts >= m.pts && !d.claimed.includes(i)) n++; }); } return n;
 }
 function updateBadges() {
   const ev = claimableEvents() + questsClaimable() + (dailyAvailable() ? 1 : 0);
@@ -31,7 +32,11 @@ function updateBadges() {
   set('events', ev); set('team', tm); set('village', vb); set('shop', shop);
   $('#evDot').classList.toggle('hidden', !claimableEvents());
 }
+let prevDice = -1;
 function hud() {
+  if (prevDice >= 0 && S.dice > prevDice) bump($('#dicePill')); prevDice = S.dice;
+  document.body.classList.toggle('calm', !!S.settings.calm);
+  { const rbar = $('#rollbar'); let hb = $('#rollHint'); const need = S.stats.rolls === 0; if (need && !hb) { hb = h('<div class="hintb" id="rollHint">Touche pour lancer le dé !</div>'); rbar.appendChild(hb); } else if (!need && hb) hb.remove(); }
   const max = CFG.boards.diceMax; $('#diceVal').textContent = `${S.dice}/${max}`;
   $('#lvlVal').textContent = S.level; $('.avatar .ring').style.setProperty('--xp', (S.xp / xpNeeded() * 100) + '%');
   const m = $('#multBtn'); if (S.mult > S.dice) S.mult = 1; m.textContent = 'x' + S.mult;
@@ -47,7 +52,8 @@ function animateCoins() {
 function tick() {
   tickRegen(); const r = nextRegenIn(); $('#diceT').textContent = S.dice >= CFG.boards.diceMax ? 'PLEIN' : fmtMS(r);
   // event button: soonest-ending active event, else next upcoming
-  const evs = allEvents(); const act = evs.filter(e => e.active).sort((a, b) => a.left - b.left)[0]; const up = evs.sort((a, b) => a.left - b.left)[0];
+  const evs = allEvents(); const act = evs.filter(e => e.active && e.ev.type !== 'boost').sort((a, b) => a.left - b.left)[0]; const up = evs.filter(e => e.ev.type !== 'boost').sort((a, b) => a.left - b.left)[0];
+  const bo = evs.find(e => e.active && e.ev.type === 'boost'); const bp = $('#boostPill'); bp.classList.toggle('hidden', !bo); if (bo) bp.innerHTML = `${icon('coin')}<b>×${bo.ev.boost.coinMul}</b><span>${fmtTime(bo.left)}</span>`;
   const st = act || up; $('#evIc').innerHTML = icon('star'); $('#evT').textContent = act ? fmtTime(st.left) : 'Bientôt'; $('#evBtn').classList.toggle('pulse', !!act);
   $$('[data-cd]').forEach(e => { e.textContent = e.dataset.pre + fmtTime(+e.dataset.cd - Date.now()); });
 }
@@ -76,6 +82,6 @@ async function boot() {
   if (dailyAvailable()) showDaily(true);
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => { });
   checkUpdates();
-  window.__cozy = { S, CFG, go };
+  window.__cozy = { S, CFG, go, mini: playShooter, renderBoard, renderVillage, save, emit };
 }
 boot();

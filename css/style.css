@@ -99,7 +99,7 @@ body.is-board #rollbar{display:flex}
 #nav button+button{box-shadow:inset 1px 0 0 rgba(150,110,70,.12)}
 #nav .nbadge{position:absolute;top:0;right:12px;min-width:17px;height:17px;border-radius:9px;background:#FF5C73;color:#fff;font-size:11px;display:grid;place-items:center;border:2px solid #fff8ea;padding:0 3px}
 /* village */
-.vtabs{display:flex;gap:6px;padding:0 12px 8px;overflow-x:auto;justify-content:center}
+.vtabs{display:flex;gap:6px;padding:0 12px 8px;overflow-x:auto;justify-content:safe center;scrollbar-width:none}.vtabs::-webkit-scrollbar{display:none}
 .chip{display:flex;align-items:center;gap:5px;padding:5px 12px 5px 6px;border-radius:18px;background:#FFFDF6;box-shadow:0 3px 0 var(--edge),inset 0 2px 0 #fff;font-weight:600;font-size:14px;white-space:nowrap}
 .chip .ci{width:22px;height:22px}
 .chip.on{background:var(--lav);color:#fff;box-shadow:0 3px 0 #7A5CC0}
@@ -263,3 +263,27 @@ body.is-board #rollbar{display:flex}
 .cloudA{animation:cl 38s linear infinite}.cloudB{animation:cl 52s linear infinite reverse}
 @keyframes cl{0%{transform:translateX(-30px)}50%{transform:translateX(60px)}100%{transform:translateX(-30px)}}
 .tile.corner .lbl{font-size:calc(var(--c)*.17)}
+
+.boostpill{position:absolute;left:50%;top:14px;transform:translateX(-50%);display:flex;align-items:center;gap:5px;padding:3px 12px 3px 5px;border-radius:18px;background:linear-gradient(#FFE0EC,#FFC4D6);box-shadow:0 3px 0 rgba(200,100,140,.4),inset 0 2px 0 #fff;font-weight:700;font-size:15px;animation:wob 2.4s infinite}
+.boostpill .ic{width:24px;height:24px}.boostpill span{font-size:12.5px;font-weight:600}
+
+.token .mascot{animation:idle 2.6s ease-in-out infinite}
+.token.hop .mascot{animation:hop .22s ease-out}.token.land .mascot{animation:squash .35s}
+@keyframes idle{50%{transform:translateY(-3px) scale(1.02,.98)}}
+.token .tshadow{position:absolute;left:18%;right:18%;bottom:6%;height:14%;border-radius:50%;background:rgba(60,40,20,.28);filter:blur(1px)}
+.tile.ripple:after{content:"";position:absolute;inset:-2px;border-radius:inherit;border:3px solid rgba(255,255,255,.95);animation:rip .7s ease-out forwards;pointer-events:none}
+@keyframes rip{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.7)}}
+.hintb{position:absolute;left:50%;top:-34px;transform:translateX(-50%);background:#fff;padding:5px 14px;border-radius:14px;font-weight:700;font-size:14px;white-space:nowrap;box-shadow:0 3px 0 var(--edge);animation:floaty 1.4s infinite;pointer-events:none}
+.hintb:after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#fff}
+body.calm *{animation-duration:0s!important;animation-iteration-count:1!important}
+body.calm .token .mascot,body.calm .spin,body.calm .twk{animation:none!important}
+
+.xpbar{height:12px;border-radius:8px;background:#EAD9C0;overflow:hidden;margin:4px 0 6px}.xpbar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#B79AEE,#FF8FB8);transition:width .6s}
+
+.boottag{font-size:15px;font-weight:500;color:#8a6a58;margin:-4px 0 16px;letter-spacing:.3px}
+#boot::before,#boot::after{content:'';position:absolute;width:260px;height:260px;border-radius:50%;filter:blur(2px);opacity:.55}
+#boot::before{left:-90px;top:-70px;background:radial-gradient(circle,#FFD0E2,transparent 70%)}
+#boot::after{right:-100px;bottom:-80px;background:radial-gradient(circle,#CDBBF5,transparent 70%)}
+.bootcard{position:relative;z-index:1}
+.bootname{display:none}.boottag{font-size:17px;margin:18px 0 18px;color:#7a5a8e;font-weight:600}
+body:not(.is-board) #strip{background:linear-gradient(#FCEFD9 82%,rgba(252,239,217,0));margin-bottom:-4px;height:70px}body:not(.is-board) #scr-village,body:not(.is-board) #scr-team{}
