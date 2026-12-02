@@ -1,0 +1,40 @@
+{
+ "web": "0.1.0",
+ "build": "mx6rkdcy",
+ "files": {
+  "css/style.css": "72a0679be8",
+  "data/boards.json": "374882b1f1",
+  "data/economy.json": "65c3be475b",
+  "data/events.json": "96fef6fa0a",
+  "data/levels.json": "36712fc061",
+  "data/stickers.json": "b2d6345f04",
+  "data/team.json": "6d8d738780",
+  "fonts/OFL-Fredoka.txt": "da76025b0f",
+  "fonts/fredoka-latin-500-normal.woff2": "d0feaff862",
+  "fonts/fredoka-latin-600-normal.woff2": "f56ba4069e",
+  "fonts/fredoka-latin-700-normal.woff2": "f67eddbc39",
+  "icons/apple-touch-icon.png": "77cb19ad3a",
+  "icons/icon-192.png": "5ecc3aa163",
+  "icons/icon-512.png": "6c800c999c",
+  "icons/icon-maskable-512.png": "06386072f3",
+  "index.html": "b2c431a275",
+  "js/art.js": "4245e454f6",
+  "js/audio.js": "c32cf879e7",
+  "js/board.js": "7fc2f714e0",
+  "js/core.js": "739f35fbfc",
+  "js/main.js": "35fc6c21f7",
+  "js/scenery.js": "8859dfa0f4",
+  "js/screens.js": "5e7b5c95ca",
+  "js/shooter.js": "d63c13f3f0",
+  "js/ui.js": "1cfee5898f",
+  "js/update.js": "d167973143",
+  "js/village.js": "56641b0317",
+  "manifest.webmanifest": "7cdf5a4815"
+ },
+ "apk": {
+  "versionCode": 1,
+  "versionName": "0.1.0",
+  "url": "",
+  "notes": "Première version."
+ }
+}

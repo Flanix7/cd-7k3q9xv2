@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Cozy Dice</title>
+<meta name="theme-color" content="#FBEBD3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Cozy Dice">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE785"/><stop offset=".55" stop-color="#FFC83D"/><stop offset="1" stop-color="#F2A81F"/></linearGradient>
+  <radialGradient id="gGlow"><stop offset="0" stop-color="#FFF6B0" stop-opacity=".75"/><stop offset="1" stop-color="#FFF6B0" stop-opacity="0"/></radialGradient>
+</defs></svg>
+<div id="app">
+  <header id="hud">
+    <button id="avatar" class="avatar" aria-label="Profil"><span class="ring"></span><span class="av" id="avArt"></span><span class="lvl" id="lvlVal">1</span></button>
+    <div class="pill coins" id="coinPill"><span class="pi" id="coinIc"></span><b id="coinVal">0</b></div>
+    <div class="pill dice" id="dicePill"><span class="pi" id="diceIc"></span><b id="diceVal">0/10</b><span class="timer" id="diceTimer"><i id="clockIc"></i><span id="diceT">--:--</span></span></div>
+  </header>
+  <div id="strip">
+    <div class="tools"><button class="rbtn" id="btnAlbum" aria-label="Album"></button><button class="rbtn" id="btnSound" aria-label="Son"></button><button class="rbtn" id="btnGear" aria-label="Réglages"></button></div>
+    <button id="evBtn" class="evbtn"><span class="evic" id="evIc"></span><span class="evt" id="evT">—</span><span class="dot hidden" id="evDot"></span></button>
+  </div>
+  <main id="screens">
+    <section id="scr-board" class="screen"></section>
+    <section id="scr-village" class="screen"></section>
+    <section id="scr-team" class="screen"></section>
+    <section id="scr-events" class="screen"></section>
+    <section id="scr-shop" class="screen"></section>
+  </main>
+  <div id="rollbar">
+    <button id="rollBtn" class="roll"><span>LANCER</span></button>
+    <button id="multBtn" class="mult">x1</button>
+  </div>
+  <nav id="nav"></nav>
+  <div id="mini" class="mini hidden"></div>
+  <div id="modal-root"></div>
+  <div id="toasts"></div>
+  <div id="fx"></div>
+  <div id="boot"><div class="bootcard"><div id="bootArt"></div><div class="bootname">Cozy Dice</div><div class="bootbar"><i></i></div></div></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "_doc": "Économie, XP, quêtes, récompenses quotidiennes et boutique (sans paiement réel). Tout est modifiable ici.",
+  "start": { "coins": 150, "dice": 30 },
+  "multipliers": [1, 2, 3, 5, 10],
+  "xp": { "perRoll": 2, "perBuild": 40, "perMini": 35, "levelBase": 60, "levelGrowth": 1.22 },
+  "levelUp": { "dice": 5, "coinsPerLevel": 60 },
+  "passStart": { "coinsMul": 2, "dice": 1 },
+  "daily": [
+    { "day": 1, "reward": { "dice": 5 } },
+    { "day": 2, "reward": { "coins": 150 } },
+    { "day": 3, "reward": { "dice": 8 } },
+    { "day": 4, "reward": { "coins": 300 } },
+    { "day": 5, "reward": { "dice": 12 } },
+    { "day": 6, "reward": { "coins": 500, "pack": 1 } },
+    { "day": 7, "reward": { "dice": 25, "coins": 800, "pack": 1 }, "big": true }
+  ],
+  "quests": [
+    { "id": "rolls", "text": "Lancer le dé {goal} fois", "type": "rolls", "goal": 12, "reward": { "dice": 4 } },
+    { "id": "coins", "text": "Récolter {goal} pièces", "type": "coins", "goal": 400, "reward": { "coins": 120 } },
+    { "id": "mini", "text": "Gagner {goal} mini-jeu de cubes", "type": "mini", "goal": 1, "reward": { "dice": 3, "pack": 1 } },
+    { "id": "build", "text": "Construire ou améliorer {goal} bâtiment", "type": "build", "goal": 1, "reward": { "coins": 200 } },
+    { "id": "stickers", "text": "Trouver {goal} stickers", "type": "stickers", "goal": 2, "reward": { "dice": 3 } }
+  ],
+  "shop": {
+    "freeDailyPack": true,
+    "exchanges": [
+      { "id": "ex1", "dice": 3, "cost": 120 },
+      { "id": "ex2", "dice": 8, "cost": 280 },
+      { "id": "ex3", "dice": 20, "cost": 650 }
+    ],
+    "packs": [
+      { "id": "pk1", "name": "Pack Douceur", "count": 2, "cost": 180 },
+      { "id": "pk2", "name": "Pack Gourmand", "count": 4, "cost": 330, "boost": 1.5 }
+    ],
+    "cosmetics": [
+      { "id": "sprout", "name": "Pousse verte", "hat": "sprout", "cost": 400 },
+      { "id": "bow", "name": "Nœud rose", "hat": "bow", "cost": 900 },
+      { "id": "crown", "name": "Couronne dorée", "hat": "crown", "cost": 2500 }
+    ],
+    "soon": [
+      { "name": "Packs de dés", "desc": "Pas de vrais paiements dans cette version." },
+      { "name": "Pass saison douillet", "desc": "Bientôt : récompenses gratuites et bonus." }
+    ]
+  }
+}

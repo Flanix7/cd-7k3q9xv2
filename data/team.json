@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "_doc": "Équipe locale (membres simulés tant qu'il n'y a pas de serveur). Le vrai multijoueur (amis, équipes en ligne) viendra avec un backend gratuit.",
+  "name": "Les Marmottes Douillettes",
+  "emblem": "heart",
+  "members": [
+    { "name": "Mimosa", "level": 14, "hat": "bow", "rate": 9 },
+    { "name": "Pixel", "level": 11, "hat": "none", "rate": 7 },
+    { "name": "Noisette", "level": 9, "hat": "sprout", "rate": 5 },
+    { "name": "Cannelle", "level": 17, "hat": "crown", "rate": 11 }
+  ],
+  "weekly": { "day": 1, "hour": 0, "durationH": 168 },
+  "chestMilestones": [
+    { "pts": 300, "reward": { "dice": 5 } },
+    { "pts": 1200, "reward": { "coins": 400 } },
+    { "pts": 2800, "reward": { "dice": 12, "pack": 1 } },
+    { "pts": 5000, "reward": { "dice": 25, "coins": 1000 } }
+  ],
+  "giftsPerDay": 3,
+  "giftReward": { "dice": 1 }
+}

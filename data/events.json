@@ -1,0 +1,150 @@
+{
+ "version": 1,
+ "_doc": "Événements chronométrés. schedule.kind: weekly {day 0=dim..6=sam, hour, durationH} | daily {hour, durationH} | range {start, end ISO}. type: progress (points via 'points') ou tournament (points = score mini-jeu). points: landOn.<type>, minigame, coins (par 10 pièces gagnées), build. milestones: paliers de récompense à réclamer.",
+ "events": [
+  {
+   "id": "lanternes",
+   "name": "Fête des lanternes",
+   "icon": "lantern",
+   "color": "#FF8FB8",
+   "type": "progress",
+   "desc": "Tout le week-end : tombe sur les cases ? et étoile pour allumer des lanternes.",
+   "schedule": {
+    "kind": "weekly",
+    "day": 5,
+    "hour": 18,
+    "durationH": 60
+   },
+   "points": {
+    "landOn": {
+     "mystery": 10,
+     "star": 8,
+     "chest": 4,
+     "gift": 3,
+     "sticker": 4
+    },
+    "minigame": 6
+   },
+   "milestones": [
+    {
+     "pts": 10,
+     "reward": {
+      "coins": 100
+     }
+    },
+    {
+     "pts": 30,
+     "reward": {
+      "dice": 5
+     }
+    },
+    {
+     "pts": 60,
+     "reward": {
+      "coins": 300
+     }
+    },
+    {
+     "pts": 100,
+     "reward": {
+      "dice": 12
+     }
+    },
+    {
+     "pts": 160,
+     "reward": {
+      "dice": 20,
+      "coins": 800
+     }
+    }
+   ]
+  },
+  {
+   "id": "tournoi_cubes",
+   "name": "Tournoi des Cubes",
+   "icon": "cube",
+   "color": "#3EC5A8",
+   "type": "tournament",
+   "desc": "Gagne des points en terminant les niveaux du mini-jeu de cubes. Chaque semaine, du lundi au dimanche.",
+   "schedule": {
+    "kind": "weekly",
+    "day": 1,
+    "hour": 0,
+    "durationH": 168
+   },
+   "points": {
+    "minigame": 25
+   },
+   "rivals": [
+    "Mimosa",
+    "Pixel",
+    "Noisette",
+    "Cannelle",
+    "Biscotte"
+   ],
+   "milestones": [
+    {
+     "pts": 25,
+     "reward": {
+      "dice": 3
+     }
+    },
+    {
+     "pts": 75,
+     "reward": {
+      "coins": 250
+     }
+    },
+    {
+     "pts": 150,
+     "reward": {
+      "dice": 8
+     }
+    },
+    {
+     "pts": 300,
+     "reward": {
+      "dice": 15,
+      "coins": 600
+     }
+    }
+   ]
+  },
+  {
+   "id": "course_pieces",
+   "name": "Course aux pièces",
+   "icon": "coin",
+   "color": "#FFC83D",
+   "type": "progress",
+   "desc": "Chaque jour de minuit à 20h : plus tu récoltes de pièces, plus tu gagnes.",
+   "schedule": {
+    "kind": "daily",
+    "hour": 0,
+    "durationH": 20
+   },
+   "points": {
+    "coins": 1
+   },
+   "milestones": [
+    {
+     "pts": 10,
+     "reward": {
+      "dice": 2
+     }
+    },
+    {
+     "pts": 30,
+     "reward": {
+      "coins": 150
+     }
+    },
+    {
+     "pts": 70,
+     "reward": {
+      "dice": 5
+     }
+    }
+   ]
+  }
+ ]
+}

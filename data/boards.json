@@ -1,0 +1,393 @@
+{
+ "version": 1,
+ "_doc": "Chaque monde = un plateau + un village. tiles: 28 cases (boucle). Types: start, coin, chest, gift, mystery, star, mini, tea, clover, sticker. coinBase = pièces de base d'une case pièce. Les coûts sont par palier (3 paliers par bâtiment). Ajouter un monde = ajouter un objet ici, rien à coder.",
+ "diceMax": 50,
+ "regenMinutes": 3,
+ "worlds": [
+  {
+   "id": "bourg",
+   "name": "Bourg Douillet",
+   "tagline": "Le petit village où tout commence",
+   "theme": {
+    "sky1": "#BFE9FF",
+    "sky2": "#FFF3DC",
+    "ground": "#9ADB7B",
+    "ground2": "#7CC45F",
+    "tile": "#FFF8EA",
+    "tileAlt": "#FFE9C4",
+    "accent": "#FF7B5C",
+    "deco": "tree"
+   },
+   "coinBase": 40,
+   "tiles": [
+    "start",
+    "coin",
+    "gift",
+    "coin",
+    "clover",
+    "coin",
+    "star",
+    "coin",
+    "mini",
+    "coin",
+    "chest",
+    "coin",
+    "mystery",
+    "coin",
+    "tea",
+    "coin",
+    "gift",
+    "coin",
+    "sticker",
+    "coin",
+    "star",
+    "coin",
+    "chest",
+    "coin",
+    "mystery",
+    "coin",
+    "clover",
+    "coin"
+   ],
+   "buildings": [
+    {
+     "id": "maison",
+     "name": "Maisonnette",
+     "kind": "cottage",
+     "costs": [
+      60,
+      140,
+      260
+     ],
+     "colors": {
+      "wall": "#FFE0B0",
+      "roof": "#E8604A",
+      "accent": "#FFC83D"
+     }
+    },
+    {
+     "id": "boulangerie",
+     "name": "Boulangerie",
+     "kind": "bakery",
+     "costs": [
+      80,
+      170,
+      300
+     ],
+     "colors": {
+      "wall": "#FFD3A0",
+      "roof": "#B9774E",
+      "accent": "#FF8FB8"
+     }
+    },
+    {
+     "id": "moulin",
+     "name": "Moulin à vent",
+     "kind": "windmill",
+     "costs": [
+      100,
+      200,
+      340
+     ],
+     "colors": {
+      "wall": "#F4EBDD",
+      "roof": "#6FA8DC",
+      "accent": "#FFC83D"
+     }
+    },
+    {
+     "id": "puits",
+     "name": "Puits aux vœux",
+     "kind": "well",
+     "costs": [
+      50,
+      120,
+      220
+     ],
+     "colors": {
+      "wall": "#C9C2B8",
+      "roof": "#E8604A",
+      "accent": "#8FD3F4"
+     }
+    },
+    {
+     "id": "clocher",
+     "name": "Petit clocher",
+     "kind": "bell",
+     "costs": [
+      120,
+      240,
+      400
+     ],
+     "colors": {
+      "wall": "#F4EBDD",
+      "roof": "#7A5CFF",
+      "accent": "#FFC83D"
+     }
+    }
+   ],
+   "completeReward": {
+    "dice": 15,
+    "coins": 300
+   },
+   "starter": [
+    "maison",
+    "puits"
+   ]
+  },
+  {
+   "id": "plage",
+   "name": "Plage Tropique",
+   "tagline": "Sable chaud et parasols",
+   "theme": {
+    "sky1": "#8FE3F0",
+    "sky2": "#FFF1C9",
+    "ground": "#FFE29A",
+    "ground2": "#F8CF73",
+    "tile": "#FFFBEF",
+    "tileAlt": "#CFF3F2",
+    "accent": "#17B8A6",
+    "deco": "palm"
+   },
+   "coinBase": 100,
+   "tiles": [
+    "start",
+    "coin",
+    "coin",
+    "sticker",
+    "coin",
+    "star",
+    "coin",
+    "gift",
+    "mini",
+    "coin",
+    "mystery",
+    "coin",
+    "chest",
+    "coin",
+    "tea",
+    "coin",
+    "clover",
+    "coin",
+    "gift",
+    "coin",
+    "star",
+    "coin",
+    "chest",
+    "coin",
+    "sticker",
+    "mystery",
+    "coin",
+    "coin"
+   ],
+   "buildings": [
+    {
+     "id": "cabane",
+     "name": "Cabane de plage",
+     "kind": "hut",
+     "costs": [
+      150,
+      350,
+      650
+     ],
+     "colors": {
+      "wall": "#FFD9A0",
+      "roof": "#17B8A6",
+      "accent": "#FF7B5C"
+     }
+    },
+    {
+     "id": "parasol",
+     "name": "Bar à jus",
+     "kind": "parasol",
+     "costs": [
+      200,
+      420,
+      750
+     ],
+     "colors": {
+      "wall": "#FFF0D6",
+      "roof": "#FF7B5C",
+      "accent": "#FFC83D"
+     }
+    },
+    {
+     "id": "phare",
+     "name": "Phare rayé",
+     "kind": "lighthouse",
+     "costs": [
+      250,
+      500,
+      850
+     ],
+     "colors": {
+      "wall": "#FFF8EA",
+      "roof": "#E8604A",
+      "accent": "#FFC83D"
+     }
+    },
+    {
+     "id": "barque",
+     "name": "Barque colorée",
+     "kind": "boat",
+     "costs": [
+      130,
+      300,
+      560
+     ],
+     "colors": {
+      "wall": "#6FA8DC",
+      "roof": "#FFF8EA",
+      "accent": "#FF8FB8"
+     }
+    },
+    {
+     "id": "palmeraie",
+     "name": "Palmeraie",
+     "kind": "palm",
+     "costs": [
+      300,
+      600,
+      1000
+     ],
+     "colors": {
+      "wall": "#8B5E3C",
+      "roof": "#3EC58F",
+      "accent": "#FF8FB8"
+     }
+    }
+   ],
+   "completeReward": {
+    "dice": 20,
+    "coins": 800
+   }
+  },
+  {
+   "id": "neige",
+   "name": "Neige Étoilée",
+   "tagline": "Chocolat chaud et guirlandes",
+   "theme": {
+    "sky1": "#C9D8FF",
+    "sky2": "#F3F0FF",
+    "ground": "#FFFFFF",
+    "ground2": "#E3EBFA",
+    "tile": "#FFFFFF",
+    "tileAlt": "#E6ECFF",
+    "accent": "#7A5CFF",
+    "deco": "pine"
+   },
+   "coinBase": 250,
+   "tiles": [
+    "start",
+    "coin",
+    "star",
+    "coin",
+    "gift",
+    "coin",
+    "mystery",
+    "coin",
+    "mini",
+    "coin",
+    "coin",
+    "chest",
+    "coin",
+    "sticker",
+    "tea",
+    "coin",
+    "clover",
+    "coin",
+    "star",
+    "coin",
+    "gift",
+    "coin",
+    "chest",
+    "coin",
+    "mystery",
+    "coin",
+    "sticker",
+    "coin"
+   ],
+   "buildings": [
+    {
+     "id": "chalet",
+     "name": "Chalet fumant",
+     "kind": "cabin",
+     "costs": [
+      400,
+      900,
+      1600
+     ],
+     "colors": {
+      "wall": "#C98B5B",
+      "roof": "#F4F7FF",
+      "accent": "#FFC83D"
+     }
+    },
+    {
+     "id": "igloo",
+     "name": "Igloo lumineux",
+     "kind": "igloo",
+     "costs": [
+      450,
+      950,
+      1700
+     ],
+     "colors": {
+      "wall": "#F4F7FF",
+      "roof": "#CFE0FF",
+      "accent": "#FFC83D"
+     }
+    },
+    {
+     "id": "sapin",
+     "name": "Grand sapin",
+     "kind": "pine",
+     "costs": [
+      500,
+      1000,
+      1800
+     ],
+     "colors": {
+      "wall": "#8B5E3C",
+      "roof": "#2E9E76",
+      "accent": "#FF7B5C"
+     }
+    },
+    {
+     "id": "bonhomme",
+     "name": "Bonhomme de neige",
+     "kind": "snowman",
+     "costs": [
+      350,
+      800,
+      1400
+     ],
+     "colors": {
+      "wall": "#FFFFFF",
+      "roof": "#7A5CFF",
+      "accent": "#FF8A3D"
+     }
+    },
+    {
+     "id": "observatoire",
+     "name": "Observatoire",
+     "kind": "tower",
+     "costs": [
+      600,
+      1200,
+      2100
+     ],
+     "colors": {
+      "wall": "#8E9BD9",
+      "roof": "#7A5CFF",
+      "accent": "#FFC83D"
+     }
+    }
+   ],
+   "completeReward": {
+    "dice": 25,
+    "coins": 2000
+   }
+  }
+ ]
+}

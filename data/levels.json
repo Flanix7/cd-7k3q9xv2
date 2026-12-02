@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "_doc": "Niveaux du mini-jeu de cubes. rows = image (une lettre = une couleur de palette, '.' = vide). reward = lancers bonus. Ajouter un niveau = ajouter un objet.",
+  "levels": [
+    { "id": "coeur", "name": "Cœur doux", "reward": { "dice": 3, "coins": 40 }, "palette": { "R": "#FF5C73", "P": "#FFB3C1" },
+      "rows": [".RRR.RRR.","RPPRRRRRR","RPRRRRRRR","RRRRRRRRR",".RRRRRRR.","..RRRRR..","...RRR...","....R...."] },
+    { "id": "champi", "name": "Champignon", "reward": { "dice": 4, "coins": 60 }, "palette": { "R": "#EF4F4F", "W": "#FFFFFF", "C": "#FFE3B8", "B": "#8B5E3C" },
+      "rows": ["...RRRRR...",".RWWRRRRWR.","RRWWRRRWWRR","RRRRRWWRRRR","RRRRRRRRRRR","...CCCCC...","...CCCCC...","..BBBBBBB.."] },
+    { "id": "maison", "name": "Petite maison", "reward": { "dice": 5, "coins": 90 }, "palette": { "R": "#E8604A", "Y": "#FFD98A", "S": "#8FD3F4", "B": "#8B5E3C" },
+      "rows": [".....RR.....","....RRRR....","...RRRRRR...","..RRRRRRRR..",".RRRRRRRRRR.","RRRRRRRRRRRR",".YYYYYYYYYY.",".YSSYYYYSSY.",".YSSYBBYSSY.",".YYYYBBYYYY."] },
+    { "id": "etoile", "name": "Étoile du soir", "reward": { "dice": 6, "coins": 130 }, "palette": { "O": "#FF9F43", "Y": "#FFD84D", "W": "#FFF6C9" },
+      "rows": [".....O.....","....OYO....","....OYO....","OOOOOYOOOOO","OYWYYYYYYYO",".OYYYYYYYO.","..OYYYYYO..",".OYYYOYYYO.",".OYYO.OYYO.",".OOO...OOO."] }
+  ]
+}

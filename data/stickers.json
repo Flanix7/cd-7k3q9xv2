@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "_doc": "Album de stickers. rarity 1=commun 2=rare 3=épique. glyph = nom dans art.js. Un set complet donne sa récompense.",
+  "rarityWeights": [0, 70, 24, 6],
+  "sets": [
+    { "id": "jardin", "name": "Jardin secret", "color": "#BFE8D0", "reward": { "dice": 12, "coins": 400 },
+      "stickers": [
+        { "id": "j1", "name": "Petite fleur", "glyph": "flower", "color": "#FF8FB8", "rarity": 1 },
+        { "id": "j2", "name": "Feuille heureuse", "glyph": "leaf", "color": "#7BD07B", "rarity": 1 },
+        { "id": "j3", "name": "Champignon", "glyph": "mushroom", "color": "#FF7B7B", "rarity": 1 },
+        { "id": "j4", "name": "Papillon", "glyph": "butterfly", "color": "#C9B2F0", "rarity": 2 },
+        { "id": "j5", "name": "Abeille", "glyph": "bee", "color": "#FFD84D", "rarity": 2 },
+        { "id": "j6", "name": "Soleil câlin", "glyph": "sun", "color": "#FFE08A", "rarity": 3 }
+      ] },
+    { "id": "gouter", "name": "Heure du goûter", "color": "#FFD9A8", "reward": { "dice": 15, "coins": 600 },
+      "stickers": [
+        { "id": "g1", "name": "Cupcake", "glyph": "cupcake", "color": "#FFB3D1", "rarity": 1 },
+        { "id": "g2", "name": "Tasse de thé", "glyph": "teacup", "color": "#E6D4FF", "rarity": 1 },
+        { "id": "g3", "name": "Cookie", "glyph": "cookie", "color": "#E8B07A", "rarity": 1 },
+        { "id": "g4", "name": "Donut", "glyph": "donut", "color": "#FF9EC4", "rarity": 2 },
+        { "id": "g5", "name": "Cœur sucré", "glyph": "heart", "color": "#FF8FB8", "rarity": 2 },
+        { "id": "g6", "name": "Étoile miel", "glyph": "star", "color": "#FFD84D", "rarity": 3 }
+      ] },
+    { "id": "nuit", "name": "Nuit douce", "color": "#CBD5FF", "reward": { "dice": 20, "coins": 900 },
+      "stickers": [
+        { "id": "n1", "name": "Petit nuage", "glyph": "cloud", "color": "#F4F7FF", "rarity": 1 },
+        { "id": "n2", "name": "Lune endormie", "glyph": "moon", "color": "#FFE890", "rarity": 1 },
+        { "id": "n3", "name": "Lanterne", "glyph": "lantern", "color": "#FF9EC4", "rarity": 1 },
+        { "id": "n4", "name": "Chat câlin", "glyph": "cat", "color": "#FFC89A", "rarity": 2 },
+        { "id": "n5", "name": "Flocon", "glyph": "snowflake", "color": "#8FB8FF", "rarity": 2 },
+        { "id": "n6", "name": "Gemme étoilée", "glyph": "gem", "color": "#B79AEE", "rarity": 3 }
+      ] }
+  ]
+}
