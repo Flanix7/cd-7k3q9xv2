@@ -1,6 +1,6 @@
 // Cozy Dice — core: config (JSON), save state, bus, events, quests, team, stickers.
 export const CFG = {};
-export const VERSION = '0.2.0';
+export const VERSION = '0.2.1';
 const KEY = 'cozydice.save.v2';
 
 export async function loadConfig() {

@@ -5,7 +5,7 @@ const note = n => 440 * Math.pow(2, (n - 69) / 12);
 export function unlock() {
   if (!ctx) {
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-    ctx = new AC(); master = ctx.createGain(); master.gain.value = .9; master.connect(ctx.destination);
+    ctx = new AC({ latencyHint: 'interactive' }); master = ctx.createGain(); master.gain.value = 1.7; const lim = softClip(ctx); master.connect(lim); lim.connect(ctx.destination);
     musicGain = ctx.createGain(); sfxGain = ctx.createGain(); musicGain.connect(master); sfxGain.connect(master); applySettings();
   }
   if (ctx.state === 'suspended') ctx.resume();
@@ -24,10 +24,12 @@ function tone(dest, t, f, { type = 'sine', a = .005, d = .3, v = .3, to = null, 
   env(g, t, a, d, v); let n = o; if (lp) { const l = ctx.createBiquadFilter(); l.type = 'lowpass'; l.frequency.value = lp; o.connect(l); n = l; }
   n.connect(g); g.connect(dest); o.start(t); o.stop(t + a + d + .05);
 }
+function softClip(c) { const ws = c.createWaveShaper(), n = 2048, cv = new Float32Array(n); for (let i = 0; i < n; i++) { const x = i / (n - 1) * 2 - 1; cv[i] = Math.abs(x) < .6 ? x : Math.sign(x) * (.6 + .4 * Math.tanh((Math.abs(x) - .6) / .4)); } ws.curve = cv; return ws; }
+const nbufs = new WeakMap();
+function nbuf() { let b = nbufs.get(ctx); if (!b) { const len = ctx.sampleRate; b = ctx.createBuffer(1, len, ctx.sampleRate); const ch = b.getChannelData(0); for (let i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1; nbufs.set(ctx, b); } return b; }
 function noise(dest, t, { d = .05, v = .3, f = 2000, q = 1, type = 'bandpass' } = {}) {
-  const len = Math.max(1, Math.floor(ctx.sampleRate * d)), buf = ctx.createBuffer(1, len, ctx.sampleRate), ch = buf.getChannelData(0);
-  for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / len);
-  const s = ctx.createBufferSource(); s.buffer = buf; const fl = ctx.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q; const g = ctx.createGain(); g.gain.value = v; s.connect(fl); fl.connect(g); g.connect(dest); s.start(t);
+  const s = ctx.createBufferSource(); s.buffer = nbuf(); const fl = ctx.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q; const g = ctx.createGain();
+  g.gain.setValueAtTime(v, t); g.gain.linearRampToValueAtTime(0, t + d); s.connect(fl); fl.connect(g); g.connect(dest); s.start(t, Math.random() * .5); s.stop(t + d + .02);
 }
 
 // ---- SFX ----
@@ -67,4 +69,23 @@ function playStep(t, s) {
   if (pos === 4) tone(musicGain, t, note(ch[0] - 12 + 7), { d: 1.0, v: .16, type: 'sine' });
   if (pos % 2 === 0 && pos !== 0) noise(musicGain, t, { d: .03, v: .035, f: 7000, type: 'highpass' });
   if (rnd() < (pos % 2 === 0 ? .62 : .28)) { const sc = [0, 2, 4, 7, 9].map(x => 60 + x); const base = ch[(Math.floor(rnd() * 4))] + 12; let n = sc[Math.floor(rnd() * sc.length)] + (rnd() < .5 ? 12 : 0); if (rnd() < .4) n = base + [0, 4, 7][Math.floor(rnd() * 3)] + 12; pluck(t, n, .22 + rnd() * .1); }
+}
+
+// ---- Test helper: renders music or one SFX offline and returns loudness stats (used by tools/audiotest.mjs) ----
+export async function __renderTest(kind = 'music', secs = 20) {
+  const save = [ctx, master, musicGain, sfxGain];
+  const oc = new OfflineAudioContext(1, Math.ceil(44100 * secs), 44100);
+  ctx = oc; master = oc.createGain(); master.gain.value = 1.7; const lim = softClip(oc); master.connect(lim); lim.connect(oc.destination);
+  musicGain = oc.createGain(); sfxGain = oc.createGain(); musicGain.connect(master); sfxGain.connect(master);
+  musicGain.gain.value = .22 * (S.settings.musicVol ?? .7); sfxGain.gain.value = .55 * (S.settings.sfxVol ?? .8);
+  try {
+    if (kind === 'music') { let t = .05, s = 0; while (t < secs - 2) { playStep(t, s); t += BEAT / 2; s++; } }
+    else sfx[kind]();
+  } finally { [ctx, master, musicGain, sfxGain] = save; }
+  const buf = await oc.startRendering(); const d = buf.getChannelData(0);
+  let peak = 0, sum = 0, clip = 0, dc = 0, zc = 0;
+  for (let i = 0; i < d.length; i++) { const x = d[i], a = Math.abs(x); if (a > peak) peak = a; sum += x * x; dc += x; if (a >= .99) clip++; if (i && (d[i - 1] < 0) !== (x < 0)) zc++; }
+  // loudness per 0.5 s window to detect silent gaps / spikes
+  const win = 22050, wins = []; for (let i = 0; i + win <= d.length; i += win) { let s2 = 0; for (let j = i; j < i + win; j++) s2 += d[j] * d[j]; wins.push(+Math.sqrt(s2 / win).toFixed(4)); }
+  return { kind, peak: +peak.toFixed(3), rms: +Math.sqrt(sum / d.length).toFixed(4), clip, dc: +(dc / d.length).toFixed(5), zcRate: Math.round(zc / secs), wins: kind === 'music' ? wins : wins.slice(0, 4) };
 }

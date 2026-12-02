@@ -12,6 +12,7 @@ const NAV = [['village', 'Village', 'home'], ['board', 'Plateau', 'map'], ['team
 let cur = 'board', shownCoins = 0;
 const renderers = { board: () => { layout(); }, village: renderVillage, team: renderTeam, events: renderEvents, shop: renderShop };
 
+export const isLite = () => S.settings.lite ?? !!((navigator.deviceMemory && navigator.deviceMemory <= 3) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4));
 export function go(name) {
   cur = name; $$('.screen').forEach(s => s.classList.toggle('on', s.id === 'scr-' + name)); document.body.classList.toggle('is-board', name === 'board');
   $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.s === name)); if (name === 'village') setViewWorld(S.world); renderers[name] && renderers[name](); if (name === 'board') requestAnimationFrame(layout); updateBadges();
@@ -36,6 +37,7 @@ let prevDice = -1;
 function hud() {
   if (prevDice >= 0 && S.dice > prevDice) bump($('#dicePill')); prevDice = S.dice;
   document.body.classList.toggle('calm', !!S.settings.calm);
+  document.body.classList.toggle('lite', isLite());
   { const rbar = $('#rollbar'); let hb = $('#rollHint'); const need = S.stats.rolls === 0; if (need && !hb) { hb = h('<div class="hintb" id="rollHint">Touche pour lancer le dé !</div>'); rbar.appendChild(hb); } else if (!need && hb) hb.remove(); }
   const max = CFG.boards.diceMax; $('#diceVal').textContent = `${S.dice}/${max}`;
   $('#lvlVal').textContent = S.level; $('.avatar .ring').style.setProperty('--xp', (S.xp / xpNeeded() * 100) + '%');

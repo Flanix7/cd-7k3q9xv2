@@ -126,11 +126,13 @@ export function openSettings() {
     <div class="row"><div class="grow"><b>Effets sonores</b></div><input type="range" min="0" max="1" step=".05" value="${s.sfxVol}" id="rSfx"><button class="tg ${s.sfx ? 'on' : ''}" id="tSfx"></button></div>
     <div class="row"><div class="grow"><b>Vibrations</b></div><button class="tg ${s.vibe ? 'on' : ''}" id="tVibe"></button></div>
     <div class="row"><div class="grow"><b>Animations calmes</b><div style="font-size:12.5px;color:var(--brown2)">Moins de mouvement à l'écran</div></div><button class="tg ${s.calm ? 'on' : ''}" id="tCalm"></button></div>
+    <div class="row"><div class="grow"><b>Mode économie</b><div style="font-size:12.5px;color:var(--brown2)">Pour les petits téléphones : moins d'effets, batterie préservée</div></div><button class="tg ${document.body.classList.contains('lite') ? 'on' : ''}" id="tLite"></button></div>
     <div class="row"><div class="grow"><b>Version</b><div style="font-size:12.5px;color:var(--brown2)">Cozy Dice ${VERSION} · les mises à jour du jeu arrivent toutes seules</div></div></div>
     <div class="row" style="flex-wrap:wrap"><button class="btn sm soft" id="bUpd">Chercher une mise à jour</button><button class="btn sm soft" id="bTest">Outils de test</button><button class="btn sm soft" id="bCred">Crédits</button><button class="btn sm soft" id="bReset">Tout effacer</button></div>`;
     const set = (k, v) => { s[k] = v; save(); applySettings(); };
     $('#tMusic', body).onclick = () => { unlock(); set('music', !s.music); draw(); emit('hud'); }; $('#tSfx', body).onclick = () => { unlock(); set('sfx', !s.sfx); draw(); emit('hud'); sfx.coin(); };
     $('#tCalm', body).onclick = () => { set('calm', !s.calm); draw(); emit('hud'); };
+    $('#tLite', body).onclick = () => { set('lite', !document.body.classList.contains('lite')); emit('hud'); draw(); };
     $('#tVibe', body).onclick = () => { set('vibe', !s.vibe); draw(); vibrate(30); };
     $('#rMusic', body).oninput = e => set('musicVol', +e.target.value); $('#rSfx', body).oninput = e => { set('sfxVol', +e.target.value); };
     $('#rSfx', body).onchange = () => sfx.coin();

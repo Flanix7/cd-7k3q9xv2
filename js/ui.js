@@ -67,6 +67,7 @@ export function fly(html, x, y) {
 export function flyFrom(el, text, ic) { const r = el.getBoundingClientRect(); fly(`${ic ? icon(ic) : ''}${text}`, r.left + r.width / 2, r.top); }
 export function confetti(x, y, n = 36) {
   const a = appRect(); x = (x ?? a.left + a.width / 2) - a.left; y = (y ?? a.top + a.height * .35) - a.top;
+  if (document.body.classList.contains('lite')) n = Math.ceil(n / 2);
   const cols = ['#FF8FB8', '#FFD84D', '#B79AEE', '#8EE2C0', '#FFB38A', '#8FD3F4'];
   for (let i = 0; i < n; i++) { const c = h(`<i class="conf" style="left:${x}px;top:${y}px;background:${cols[i % cols.length]};--dx:${(Math.random() - .5) * 320}px;--dy:${-80 + Math.random() * 300}px;--r:${Math.random() * 720}deg;animation-delay:${Math.random() * .1}s"></i>`); $('#fx').appendChild(c); setTimeout(() => c.remove(), 1800); }
 }

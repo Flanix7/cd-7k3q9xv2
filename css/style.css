@@ -287,3 +287,12 @@ body.calm .token .mascot,body.calm .spin,body.calm .twk{animation:none!important
 .bootcard{position:relative;z-index:1}
 .bootname{display:none}.boottag{font-size:17px;margin:18px 0 18px;color:#7a5a8e;font-weight:600}
 body:not(.is-board) #strip{background:linear-gradient(#FCEFD9 82%,rgba(252,239,217,0));margin-bottom:-4px;height:70px}body:not(.is-board) #scr-village,body:not(.is-board) #scr-team{}
+
+/* perf: hide & pause what's under the full-screen mini-game */
+body.mini-open #screens,body.mini-open #hud,body.mini-open #strip,body.mini-open #rollbar,body.mini-open #nav{visibility:hidden}
+body.mini-open *{animation-play-state:paused}body.mini-open #mini *{animation-play-state:running}
+/* lite mode for low-end phones */
+body.lite .twk,body.lite .flag,body.lite .smoke circle,body.lite .water,body.lite .cloudA,body.lite .cloudB,body.lite .spin,body.lite .glowp,body.lite .mascot .blink{animation:none!important}
+body.lite .tile.cur,body.lite .mile.can .mb,body.lite .day.today,body.lite .stk.new{animation:none!important;box-shadow:0 0 0 3px #fff,0 0 0 6px rgba(255,200,61,.8)}
+body.lite .shooter.front{animation:none}
+body.lite #boot::before,body.lite #boot::after{display:none}
